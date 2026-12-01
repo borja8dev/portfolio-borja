@@ -16,7 +16,7 @@ export default function Education() {
       </ul>
 
       <p className="edu-languages">
-        <strong>Idiomas:</strong> Español y valenciano (nativos) · Inglés B1
+        <strong>Idiomas:</strong> Español y valenciano (nativos) · Inglés&nbsp;B1
       </p>
     </section>
   )
