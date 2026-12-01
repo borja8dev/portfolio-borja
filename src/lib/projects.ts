@@ -1,74 +1,89 @@
-export type ProjectStatus = 'main'
-
 export interface Project {
   id: string
   name: string
-  tagline: string
+  type: string
   description: string
-  status: ProjectStatus
-  stackCurrent: string[]
-  stackRoadmap?: string[]
-  features?: string[]
+  highlights: string[]
+  stack: string[]
   repoUrl?: string
-  demoUrl?: string
-  year: number
-  featured?: boolean
 }
 
 export const projects: Project[] = [
   {
-    id: 'budget-system',
-    name: 'Budget Management System',
-    tagline: 'Backend · Java',
+    id: 'quotation-api',
+    name: 'API de presupuestos para Agloval SL',
+    type: 'Backend · Java',
     description:
-      'Sistema backend completo para generación, cálculo y seguimiento de presupuestos, con arquitectura escalable y APIs REST documentadas. Backend en Java 21 y Spring Boot 3 con persistencia relacional.',
-    status: 'main',
-    stackCurrent: [
-      'Java 21',
-      'Spring Boot 3',
-      'PostgreSQL',
-      'JPA / Hibernate',
-      'REST APIs',
-      'Maven',
-      'Git · GitHub',
-      'Linux basics',
+      'API REST que genera presupuestos de materiales de carpintería: calcula precios, aplica descuentos y exporta el documento en PDF.',
+    highlights: [
+      'Autenticación con JWT y Spring Security, con acceso según rol',
+      'Descuentos por volumen y acumulables, y control de estados del presupuesto',
+      'Arquitectura hexagonal: dominio, aplicación e infraestructura',
+      '157 tests y documentación con OpenAPI/Swagger',
+      'Migraciones con Flyway y despliegue con Docker',
     ],
-    features: [
-      'Generación automática de presupuestos',
-      'Cálculo dinámico de precios',
-      'Persistencia en base de datos relacional',
-      'APIs REST documentadas',
+    stack: [
+      'Java 21',
+      'Spring Boot',
+      'Spring Security',
+      'JWT',
+      'PostgreSQL',
+      'JPA/Hibernate',
+      'Flyway',
+      'Maven',
+      'Docker',
+      'OpenAPI',
     ],
     repoUrl: 'https://github.com/borja8dev/quotation-system-api',
-    year: 2026,
-    featured: true,
   },
   {
-    id: 'material-optimizer',
-    name: 'Material Cutting Optimizer',
-    tagline: 'Fullstack · TypeScript',
+    id: 'presupuesta',
+    name: 'Presupuesta',
+    type: 'Aplicación propia · En desarrollo',
     description:
-      'Calculadora full-stack para cortes personalizados de tableros de madera a partir de medidas estándar, construida para un negocio real del sector. Arquitectura hexagonal, cobertura de tests cercana al 98% en el backend y documentación lista para producción.',
-    status: 'main',
-    stackCurrent: [
+      'Aplicación de presupuestos para autónomos de oficios: reformas, fontanería, electricidad y climatización.',
+    highlights: [
+      'Presupuestos creados desde el móvil, con PDF y envío por WhatsApp o email',
+      'Enlace público para que el cliente acepte y firme',
+      'Cada empresa ve solo sus datos: multi-tenant con Hibernate y test de aislamiento',
+      'Suscripciones con Stripe en modo de prueba',
+      'Más de 450 tests',
+    ],
+    stack: [
+      'Java 21',
+      'Spring Boot 3',
+      'Spring Security',
+      'Thymeleaf',
+      'htmx',
+      'PostgreSQL',
+      'Flyway',
+      'Stripe',
+    ],
+  },
+  {
+    id: 'board-cutter',
+    name: 'Calculadora de corte de tableros para Agloval SL',
+    type: 'Full-stack · TypeScript',
+    description:
+      'Aplicación web para pedir tableros en medidas personalizadas: calcula qué parte del tablero se usa y ajusta el precio automáticamente.',
+    highlights: [
+      'Interfaz en React y TypeScript; API en Node.js y Express',
+      'Arquitectura hexagonal en el backend',
+      'Datos en PostgreSQL con Prisma',
+      'Tests con Jest, Vitest y Cypress',
+    ],
+    stack: [
       'React 18',
       'TypeScript',
+      'Tailwind CSS',
       'Node.js',
       'Express',
-      'PostgreSQL',
       'Prisma',
+      'PostgreSQL',
       'Jest',
+      'Vitest',
       'Cypress',
-      'Tailwind CSS',
-    ],
-    features: [
-      'Arquitectura hexagonal (domain/application/infrastructure)',
-      '131 tests (Jest + Cypress), ~98% de cobertura en el backend',
-      'TypeScript estricto de punta a punta, cero "any"',
-      'Documentación completa: arquitectura, decisiones técnicas, guía de migración a base de datos real',
     ],
     repoUrl: 'https://github.com/borja8dev/agloval-custom-cutter',
-    year: 2026,
-    featured: true,
   },
 ]

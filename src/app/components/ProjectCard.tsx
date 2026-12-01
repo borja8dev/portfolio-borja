@@ -12,104 +12,33 @@ const CheckIcon = () => (
   </svg>
 )
 
-const CalendarIcon = () => (
-  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-    <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
-  </svg>
-)
-
-const statusConfig = {
-  main: { label: 'Proyecto principal', className: 'badge-red', dot: true },
-  wip: { label: 'En construcción', className: 'badge-amber', dot: false },
-  learning: { label: 'Aprendizaje activo', className: 'badge-violet', dot: false },
-}
-
-interface ProjectCardProps {
-  project: Project
-  featured?: boolean
-}
-
-export default function ProjectCard({ project, featured = false }: ProjectCardProps) {
-  const status = statusConfig[project.status]
-
-  if (featured) {
-    return (
-      <article className="card-featured">
-        <span className={`badge ${status.className}`}>
-          {status.dot && <span className="dot-live" aria-hidden="true" />}
-          {status.label}
-        </span>
-
-        <h3 className="card-name">{project.name}</h3>
-        <p className="card-desc">{project.description}</p>
-
-        <p className="stack-label">Stack actual</p>
-        <div className="stack-row">
-          {project.stackCurrent.map((tag) => (
-            <span key={tag} className="tag tag-acc">{tag}</span>
-          ))}
-        </div>
-
-        {project.stackRoadmap && project.stackRoadmap.length > 0 && (
-          <>
-            <p className="stack-label">En roadmap</p>
-            <div className="stack-row" style={{ marginBottom: '1.4rem' }}>
-              {project.stackRoadmap.map((tag) => (
-                <span key={tag} className="tag tag-future">{tag}</span>
-              ))}
-            </div>
-          </>
-        )}
-
-        {project.features && (
-          <ul className="features" aria-label="Funcionalidades">
-            {project.features.map((f) => (
-              <li key={f} className="feat">
-                <span className="feat-icon"><CheckIcon /></span>
-                <span>{f}</span>
-              </li>
-            ))}
-          </ul>
-        )}
-
-        <div className="card-actions">
-          {project.repoUrl && (
-            <a href={project.repoUrl} target="_blank" rel="noopener noreferrer" className="btn-primary">
-              <GithubIcon /> Ver código
-            </a>
-          )}
-          <span className="card-meta">
-            <CalendarIcon /> {project.year}
-          </span>
-        </div>
-      </article>
-    )
-  }
-
+export default function ProjectCard({ project }: { project: Project }) {
   return (
-    <article className="card">
-      <span className={`badge ${status.className}`}>
-        {status.label}
-      </span>
-
-      <h3 className="card-name">{project.name}</h3>
+    <article className="card" aria-labelledby={`${project.id}-title`}>
+      <p className="card-type">{project.type}</p>
+      <h3 className="card-name" id={`${project.id}-title`}>{project.name}</h3>
       <p className="card-desc">{project.description}</p>
 
-      <div className="stack-row">
-        {project.stackCurrent.map((tag) => (
-          <span key={tag} className="tag tag-acc">{tag}</span>
+      <ul className="features">
+        {project.highlights.map((item) => (
+          <li key={item} className="feat">
+            <span className="feat-icon"><CheckIcon /></span>
+            <span>{item}</span>
+          </li>
         ))}
-      </div>
+      </ul>
 
-      <div className="divider" aria-hidden="true" />
+      <ul className="tag-row" aria-label={`Tecnologías de ${project.name}`}>
+        {project.stack.map((tag) => (
+          <li key={tag} className="tag tag-acc">{tag}</li>
+        ))}
+      </ul>
 
-      <div className="card-actions">
-        {project.repoUrl && (
-          <a href={project.repoUrl} target="_blank" rel="noopener noreferrer" className="btn-ghost">
-            <GithubIcon /> GitHub
-          </a>
-        )}
-      </div>
+      {project.repoUrl && (
+        <a href={project.repoUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+          <GithubIcon /> Ver código
+        </a>
+      )}
     </article>
   )
 }
