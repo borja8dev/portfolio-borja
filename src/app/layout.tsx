@@ -1,24 +1,32 @@
 import type { Metadata } from 'next'
 import './globals.css'
 import { Analytics } from '@vercel/analytics/react'
+import { SITE_URL } from '@/lib/site'
+
+const title = 'Borja Rodríguez | Desarrollador Java Junior en Valencia'
+const description =
+  'Desarrollador Java junior en Valencia. Proyectos con Java, Spring Boot, PostgreSQL, React y TypeScript. Disponible para incorporarme.'
 
 export const metadata: Metadata = {
-  title: 'Borja Rodríguez — Backend Software Engineer | Rigorous Architecture & Security-First',
-  description: 'Backend Software Engineer: arquitectura hexagonal, testing exhaustivo y diseño security-first con Java, Spring Boot y TypeScript. IA como herramienta de orquestación. Alaquas, Valencia.',
-  keywords: ['backend software engineer', 'java', 'spring boot', 'typescript', 'hexagonal architecture', 'valencia', 'spain'],
-  authors: [{ name: 'Borja Rodríguez' }],
+  metadataBase: new URL(SITE_URL),
+  title,
+  description,
+  authors: [{ name: 'Borja Rodríguez Castillo' }],
+  alternates: {
+    canonical: '/',
+  },
   openGraph: {
-    title: 'Borja Rodríguez — Backend Software Engineer',
-    description: 'Backend Software Engineer con arquitectura rigurosa y enfoque security-first. Disponible ahora mismo.',
-    url: 'https://portfolio-borja-ten.vercel.app',
+    title,
+    description,
+    url: '/',
     siteName: 'Borja.dev',
     locale: 'es_ES',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Borja Rodríguez — Backend Software Engineer',
-    description: 'Backend Software Engineer con arquitectura rigurosa y enfoque security-first. Disponible ahora mismo.',
+    title,
+    description,
   },
   robots: {
     index: true,

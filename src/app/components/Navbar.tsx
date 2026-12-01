@@ -1,47 +1,26 @@
-'use client'
+import { CV_URL } from '@/lib/site'
+
+const links = [
+  { label: 'Proyectos', href: '#projects' },
+  { label: 'Sobre mí', href: '#about' },
+  { label: 'CV', href: CV_URL, external: true },
+  { label: 'Contacto', href: '#contact' },
+]
+
 export default function Navbar() {
   return (
-    <nav style={{
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'space-between',
-      padding: '0.85rem 2rem',
-      borderBottom: '1px solid rgba(255,255,255,0.05)',
-      position: 'sticky',
-      top: 0,
-      zIndex: 100,
-      backgroundColor: 'var(--bg)',
-    }}>
-      <span style={{
-        fontFamily: 'var(--mono)',
-        fontSize: '13px',
-        color: 'var(--acc)',
-        letterSpacing: '0.08em',
-        fontWeight: 700,
-      }}>
-        BORJA.DEV
-      </span>
+    <nav className="navbar" aria-label="Principal">
+      <a href="#top" className="navbar-logo">BORJA.DEV</a>
 
-      <ul className="nav-links-mobile" style={{
-        display: 'flex',
-        gap: '1.5rem',
-        listStyle: 'none',
-      }}>
-        {['about', 'projects', 'cv', 'contact'].map((item) => (
-          <li key={item}>
-            <a href={`#${item}`} style={{
-              color: 'var(--muted)',
-              textDecoration: 'none',
-              fontFamily: 'var(--mono)',
-              fontSize: '11px',
-              letterSpacing: '0.12em',
-              textTransform: 'uppercase',
-              transition: 'color 0.2s',
-            }}
-            onMouseEnter={e => (e.currentTarget.style.color = 'var(--txt)')}
-            onMouseLeave={e => (e.currentTarget.style.color = 'var(--muted)')}
+      <ul className="navbar-links">
+        {links.map((link) => (
+          <li key={link.label}>
+            <a
+              href={link.href}
+              className="navbar-link"
+              {...(link.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
             >
-              {item}
+              {link.label}
             </a>
           </li>
         ))}
