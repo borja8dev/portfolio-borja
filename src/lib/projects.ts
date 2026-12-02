@@ -86,4 +86,21 @@ export const projects: Project[] = [
     ],
     repoUrl: 'https://github.com/borja8dev/agloval-custom-cutter',
   },
+  {
+    id: 'forja',
+    name: 'Forja',
+    type: 'Tooling · IA aplicada',
+    description:
+      'Arnés propio de agentes sobre Claude Code para usar la IA con método: cada agente tiene un rol y un modelo fijo, y las reglas las hacen cumplir hooks en lugar del prompt.',
+    highlights: [
+      '11 agentes con modelo fijo por rol: Opus, Sonnet y Haiku',
+      'Flujo según el tamaño de la tarea, de un cambio rápido al ciclo completo con specs y revisión',
+      'Hooks que bloquean secretos, git push, rm -rf fuera del proyecto, curl | sh y tests debilitados',
+      'Reglas globales reducidas de 68 KB a 3,7 KB; tareas de texto simples en un modelo local con Ollama',
+      '8 archivos de tests de shell escritos test-first, ShellCheck limpio',
+      'Conectado a mi dashboard, con una oficina 2D donde cada agente se enciende cuando trabaja',
+    ],
+    stack: ['Claude Code', 'Subagentes', 'Skills', 'Hooks', 'Bash', 'ShellCheck', 'Ollama'],
+    repoUrl: 'https://github.com/borja8dev/forja',
+  },
 ]
